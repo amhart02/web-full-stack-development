@@ -1,0 +1,76 @@
+:root {
+    --grid-size: 5em;
+    --border: 1.5px solid;
+}
+
+
+body {
+    width: clamp(360px, 50%, 640px);
+    margin: 0 auto;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.2em;
+}
+
+.blue {
+    background-color: rgb(183, 201, 218);
+}
+
+.announcement {
+    display: flex;
+    padding-top: 1em;
+    justify-self: center;
+}
+
+.board, .completed {
+    display: grid;
+    padding: 20px;
+    grid-template-columns: repeat(3, var(--grid-size));
+    grid-template-rows: repeat(3, var(--grid-size));
+    justify-content: center;
+    button {
+        background-color: white;
+        border: 0;
+        border-radius: 0;
+        font-size: 1.5em;
+        &:nth-child(3n + 2) {
+            border-left: var(--border);
+            border-right: var(--border);
+        }
+        &:nth-child(n + 4):nth-child(-n + 6) {
+            border-top: var(--border);
+            border-bottom: var(--border);
+        }
+    }
+}
+
+.board {
+    button {
+        transition: background-color 0.5s ease;
+        cursor: pointer;
+        &:hover {
+            background-color: pink;
+        }
+    }
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1em;
+    padding: 0.75em;
+    & button{
+        background-color: rgb(63, 63, 63);
+        border: 0;
+        border-radius: 5px;
+        padding: 0.5em 1em;
+        font-size: 1em;
+        cursor: pointer;
+        color: white;
+    }
+     & #reset {
+            color: rgb(63, 63, 63);
+            background-color: transparent;
+            border: solid 2px rgb(63, 63, 63);
+        }
+}
